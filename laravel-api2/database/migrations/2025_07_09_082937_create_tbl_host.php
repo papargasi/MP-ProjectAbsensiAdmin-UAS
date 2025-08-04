@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('tbl_host', function (Blueprint $table) {
+            $table->bigIncrements('id_host');
+            $table->string('nm_host');
+            $table->string('panggilan');
+            $table->string('nohp');
+            $table->string('norek');
+            $table->string('bank');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('tbl_host');
+    }
+};
